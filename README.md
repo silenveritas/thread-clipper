@@ -1,6 +1,12 @@
 # Threads Personal Clipper
 
-A local-only Chrome Manifest V3 extension for manually saving visible Threads posts.
+A Chrome Manifest V3 extension for saving visible Threads posts with a manual click. Clips stay in the current Chrome profile and can be searched, edited, and exported as JSON.
+
+![Threads Personal Clipper popup with an empty saved-clips list](docs/popup.png)
+
+*The extension popup in a fresh local test profile, before saving any posts.*
+
+[Install locally](#local-installation) · [Features](#what-it-does) · [Data format](#data-schema) · [Parser maintenance](#if-threads-dom-changes)
 
 ## What It Does
 
@@ -20,6 +26,14 @@ A local-only Chrome Manifest V3 extension for manually saving visible Threads po
 
 ## Local Installation
 
+Download this repository using **Code → Download ZIP** and extract it, or clone it:
+
+```sh
+git clone https://github.com/silenveritas/thread-clipper.git
+```
+
+No npm install or build step is required. Use the folder that directly contains `manifest.json`.
+
 1. Open Chrome and go to `chrome://extensions`.
 2. Turn on **Developer mode**.
 3. Click **Load unpacked**.
@@ -27,6 +41,12 @@ A local-only Chrome Manifest V3 extension for manually saving visible Threads po
 5. Visit `https://www.threads.com/`.
 6. Use the injected **Save** button on posts you want to keep.
 7. Open the extension popup to view, clear, or export saved clips.
+
+## Storage and permissions
+
+The manifest requests `storage` and access to `https://www.threads.com/*`. The content script needs page access to locate visible posts and add the Save button. Clips are stored in `chrome.storage.local`; they are not synced to an external server.
+
+Export JSON before removing the extension or clearing its storage. The JSON may contain post text and author names, so review its contents before sharing it.
 
 ## Data Schema
 
